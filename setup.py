@@ -32,6 +32,7 @@ setup(
             'camera_node = torpedo_robot.camera_node:main',
             'gui_node = torpedo_robot.gui_node:main',
             'cube_detector_node = torpedo_robot.cube_detector_node:main',
+            'fake_esp32 = torpedo_robot.fake_esp32:main',
         ],
     },
 )

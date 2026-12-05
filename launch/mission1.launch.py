@@ -1,4 +1,4 @@
-import os
+import sys
 
 from launch import LaunchDescription
 from launch.actions import (DeclareLaunchArgument, EmitEvent, ExecuteProcess,
@@ -16,10 +16,8 @@ def generate_launch_description():
     camera_source = LaunchConfiguration('camera_source')
     fake_esp = LaunchConfiguration('fake_esp')
 
-    fake_esp_path = os.path.expanduser('~/torpedo_ws/fake_esp32.py')
-
     fake_esp_proc = ExecuteProcess(
-        cmd=['python3', fake_esp_path],
+        cmd=[sys.executable, '-u', '-m', 'torpedo_robot.fake_esp32'],
         output='screen',
         condition=IfCondition(fake_esp),
     )
